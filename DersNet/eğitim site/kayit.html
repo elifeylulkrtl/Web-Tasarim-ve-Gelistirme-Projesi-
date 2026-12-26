@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Kayıt Ol - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html">Ana Sayfa</a>
+		<a href="egitimler.html">Eğitimler</a>
+		<a href="kategoriler.html">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html">Panelim</a>
+		<a href="sss.html">SSS</a>
+		<a href="iletisim.html">İletişim</a>
+		<span id="girisKayit" class="secili"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<div class="baslik">
+		<h1>Kayıt Ol</h1>
+		<p>Ücretsiz hesabını oluştur, ilerlemeni kaydet, sertifikanı al.</p>
+	</div>
+
+	<div class="icerik">
+		<div class="kartlar">
+			<form class="yarim">
+			<fieldset>
+				<legend>Hesap Oluştur</legend>
+				<label>Ad Soyad:</label>
+				<input type="text" id="ad">
+				<label>E-posta:</label>
+				<input type="text" id="eposta">
+				<label>Bölüm:</label>
+				<input type="text" id="bolum">
+				<label>Öğrenim düzeyi:</label>
+				<select id="duzey">
+					<option value="1">Önlisans</option>
+					<option value="2" selected>Lisans</option>
+					<option value="3">Yüksek Lisans</option>
+					<option value="4">Doktora</option>
+				</select>
+				<label>Şifre (en az 6 karakter):</label>
+				<input type="password" id="sifre">
+				<label>Şifre (tekrar):</label>
+				<input type="password" id="sifre2">
+				<label><input type="checkbox" id="onay"> Bilgilerimin bu tarayıcıda saklanmasını kabul ediyorum.</label>
+				<p id="kayitSonuc" class="mesaj"></p>
+				<input type="button" class="dugme" value="Kayıt Ol" onclick="kayitOl()">
+			</fieldset>
+			</form>
+
+			<div class="kutu yarim">
+				<h2>Kayıt olunca neler kazanırsın?</h2>
+				<ul>
+					<li>Bütün eğitimler ve ders videoları ücretsizdir.</li>
+					<li>Eğitimlere kaydolup ilerlemeni panelinde görürsün.</li>
+					<li>Tamamladığın eğitim için sertifika yazdırabilirsin.</li>
+					<li>Beğendiğin eğitimleri favorilerine eklersin.</li>
+				</ul>
+				<p>Zaten hesabın var mı? <a href="giris.html">Giriş yap</a></p>
+			</div>
+		</div>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+function kayitOl() {
+	var ad = document.getElementById("ad").value;
+	var eposta = document.getElementById("eposta").value;
+	var sifre = document.getElementById("sifre").value;
+	var sifre2 = document.getElementById("sifre2").value;
+	var sonuc = document.getElementById("kayitSonuc");
+
+	if (ad == "") {
+		sonuc.innerHTML = "Adınızı yazın.";
+	}
+	else if (eposta == "") {
+		sonuc.innerHTML = "E-posta adresinizi yazın.";
+	}
+	else if (sifre.length < 6) {
+		// length: yazının karakter sayısı
+		sonuc.innerHTML = "Şifre en az 6 karakter olmalı.";
+	}
+	else if (sifre != sifre2) {
+		sonuc.innerHTML = "Şifreler aynı değil.";
+	}
+	else if (document.getElementById("onay").checked == false) {
+		sonuc.innerHTML = "Devam etmek için onay kutusunu işaretleyin.";
+	}
+	else {
+		localStorage.setItem("ad", ad);
+		localStorage.setItem("eposta", eposta);
+		localStorage.setItem("sifre", sifre);
+		localStorage.setItem("bolum", document.getElementById("bolum").value);
+		localStorage.setItem("duzey", document.getElementById("duzey").value);
+		localStorage.setItem("giris", "evet");
+		sonuc.innerHTML = "Kaydınız tamam. <a href='panel.html'>Panelinize gidin</a>";
+	}
+}
+</script>
+
+</body>
+</html>

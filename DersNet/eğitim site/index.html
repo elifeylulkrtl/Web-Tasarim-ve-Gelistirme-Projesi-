@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Ana Sayfa - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html" class="secili">Ana Sayfa</a>
+		<a href="egitimler.html">Eğitimler</a>
+		<a href="kategoriler.html">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html">Panelim</a>
+		<a href="sss.html">SSS</a>
+		<a href="iletisim.html">İletişim</a>
+		<span id="girisKayit"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<!-- KARŞILAMA -->
+	<div id="karsilama">
+		<div class="karsilama-yazi">
+			<h1>Öğrenmenin Sınırlarını Aş, Geleceğini Şekillendir.</h1>
+			<p>Üniversite düzeyindeki eğitimleri ücretsiz video derslerle tamamla, <span class="birlikte">ilerlemeni izle, sertifikanı al.</span></p>
+			<a href="egitimler.html" class="dugme sari">Eğitimleri Keşfet</a>
+		</div>
+		<!-- Küçük logolar: sağ tarafta, resmin arkasında (JavaScript ile doldurulur) -->
+		<div id="logolar"></div>
+		<!-- Marka adı: yazı ile resim arasında, 45 derece çapraz; Ders silik mor, Net silik sarı -->
+		<div id="marka">Ders<span class="net">Net</span></div>
+		<!-- Hocalar: kızın arkasında, ikisi solda ikisi sağda -->
+		<img src="img/hocalar.png" alt="Eğitmenler" id="hocalar">
+		<img src="img/mezun.png" alt="Mezun öğrenci">
+	</div>
+
+	<div class="icerik">
+		<!-- SAYILAR -->
+		<div class="kartlar">
+			<div class="sayi"><b>8</b> eğitim</div>
+			<div class="sayi"><b>8</b> ders videosu</div>
+			<div class="sayi"><b>7</b> akademisyen</div>
+			<div class="sayi"><b>6</b> akademik alan</div>
+		</div>
+
+		<h2>Öne Çıkan Eğitimler</h2>
+		<div class="kartlar">
+		<div class="kart">
+			<img src="img/python.png" alt="Python ile Veri Analizi">
+			<h3>Python ile Veri Analizi</h3>
+			<p>Yapay Zekâ ve Veri Bilimi</p>
+			<p>Araş. Gör. İlker Kocaoğlu</p>
+			<p>Seviye: Orta - 1 video ders</p>
+			<a href="egitim-python.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/web.png" alt="HTML, CSS ve JavaScript ile Web Geliştirme">
+			<h3>HTML, CSS ve JavaScript ile Web Geliştirme</h3>
+			<p>Yazılım ve Bilgisayar Bilimleri</p>
+			<p>Dr. Öğr. Üyesi Halil Ersoy</p>
+			<p>Seviye: Başlangıç - 1 video ders</p>
+			<a href="egitim-web.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/makine.png" alt="Makine Öğrenmesine Giriş">
+			<h3>Makine Öğrenmesine Giriş</h3>
+			<p>Yapay Zekâ ve Veri Bilimi</p>
+			<p>Prof. Dr. Murat Paşa Uysal</p>
+			<p>Seviye: İleri - 1 video ders</p>
+			<a href="egitim-makine.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/ybs.png" alt="Yönetim Bilişim Sistemlerine Giriş">
+			<h3>Yönetim Bilişim Sistemlerine Giriş</h3>
+			<p>İşletme ve Yönetim</p>
+			<p>Doç. Dr. Esma Ergüner</p>
+			<p>Seviye: Başlangıç - 1 video ders</p>
+			<a href="egitim-ybs.html" class="dugme sari">İncele</a>
+		</div>
+		</div>
+
+		<h2>Neden DersNet?</h2>
+		<ul>
+			<li><b>Video dersler:</b> Her eğitim tek bir ders videosundan oluşur ve ücretsizdir.</li>
+			<li><b>Görünür ilerleme:</b> Panelinde hangi eğitimin yüzde kaçını bitirdiğini görürsün.</li>
+			<li><b>Sertifika:</b> Eğitimi bitirince sertifikanı yazdırabilirsin.</li>
+		</ul>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+// Karşılama alanına satır satır küçük logolar ekler.
+// Satır ve sütun numarasının toplamı 10'dan küçükse logo gizlenir;
+// böylece logolar DersNet yazısına paralel, 45 derecelik bir çizgiden başlar.
+var logolar = "";
+for (var satir = 0; satir < 10; satir++) {
+	logolar = logolar + "<div class='satir'>";
+	for (var sutun = 0; sutun < 30; sutun++) {
+		if (satir + sutun >= 10) {
+			logolar = logolar + "<img src='img/logo-silik.svg' alt=''>";
+		}
+		else {
+			logolar = logolar + "<img src='img/logo-silik.svg' alt='' class='gizli'>";
+		}
+	}
+	logolar = logolar + "</div>";
+}
+document.getElementById("logolar").innerHTML = logolar;
+</script>
+
+</body>
+</html>

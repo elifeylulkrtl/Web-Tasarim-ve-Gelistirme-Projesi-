@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Bilişim Hukuku ve KVKK - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html">Ana Sayfa</a>
+		<a href="egitimler.html" class="secili">Eğitimler</a>
+		<a href="kategoriler.html">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html">Panelim</a>
+		<a href="sss.html">SSS</a>
+		<a href="iletisim.html">İletişim</a>
+		<span id="girisKayit"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<div class="baslik">
+		<h1>Bilişim Hukuku ve KVKK</h1>
+		<p>Kişisel verilerin korunması ve dijital içeriklerin hukuki çerçevesini örneklerle inceleyin.</p>
+	</div>
+
+
+	<div class="icerik">
+		<img src="img/hukuk.png" alt="Bilişim Hukuku ve KVKK" class="buyuk-resim">
+
+		<h2>Eğitim Bilgileri</h2>
+		<table>
+			<tr><th>Eğitmen</th><td><a href="ozgecmis.html#gizem">Dr. Öğr. Üyesi Gizem Öğütçü Ulaş</a> (örnek eşleştirme)</td></tr>
+			<tr><th>Kategori</th><td>Sosyal Bilimler</td></tr>
+			<tr><th>Seviye</th><td>İleri</td></tr>
+			<tr><th>Süre</th><td>1 video ders, 12 dakika</td></tr>
+			<tr><th>Ücret</th><td>Ücretsiz</td></tr>
+			<tr><th>Ön koşul</th><td>Temel hukuk bilgisi önerilir</td></tr>
+		</table>
+
+		<p>
+			<button type="button" class="dugme" id="kayitDugme" onclick="kaydol()">Eğitime Kaydol</button>
+			<button type="button" class="dugme sari" onclick="favoriEkle()">Favorilere Ekle</button>
+		</p>
+		<p id="uyari" class="mesaj"></p>
+
+		<h2>Neler Öğreneceksiniz?</h2>
+		<ul>
+			<li>Kişisel veri kavramını açıklamak</li>
+			<li>Veri işleme ilkelerini saymak</li>
+			<li>İlgili kişinin haklarını bilmek</li>
+			<li>Dijital içerikte telif konusunu yorumlamak</li>
+		</ul>
+
+		<h2>Ders Videosu</h2>
+		<div class="kutu">
+			<h3>Bilişim Hukuku: Ünite 1</h3>
+			<p>Video: Anadolu Üniversitesi Açıköğretim Fakültesi (YouTube) - 12 dakika</p>
+			<p><a href="https://www.youtube.com/watch?v=VujiCu5khF8" target="_blank" class="dugme">▶ Videoyu İzle</a></p>
+
+			<!-- İLERLEME: kaydolunca görünür -->
+			<div id="dersler">
+				<p>İlerleme: <b id="yuzdeYazi">%0</b></p>
+				<div class="cubuk"><div id="dolu"></div></div>
+				<label><input type="checkbox" class="ders" onclick="ilerlemeKaydet()"> Bu dersi tamamladım</label>
+			</div>
+		</div>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+// Bu sayfanın kısa adı
+var kod = "hukuk";
+</script>
+<script src="js/egitim.js"></script>
+
+</body>
+</html>

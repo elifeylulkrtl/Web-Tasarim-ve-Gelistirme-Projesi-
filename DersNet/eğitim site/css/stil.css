@@ -1,0 +1,150 @@
+/* DersNet - bütün sayfaların ortak stil dosyası
+
+   Derste görmediğimiz birkaç özellik:
+   border-radius : köşeleri yuvarlar
+   display: flex : içindeki kutuları yan yana dizer
+   flex-wrap     : sığmayan kutu alt satıra geçer
+   gap           : yan yana kutuların arasındaki boşluk
+   :hover        : fare üstüne gelince geçerli olan stil
+   cursor        : fare işaretinin şekli (pointer = el)
+   float: right  : resmi sağa yaslar, yazı yanından akar
+   box-sizing    : kenarlık ve iç boşluk, genişliğe dâhil olur
+   @media        : ekran daraldığında (telefon) çalışan kurallar
+*/
+
+/* GENEL */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1d1836; line-height: 1.6; }
+h1, h2, h3 { color: #1c0f52; line-height: 1.2; }
+h2 { margin-top: 40px; }
+a { color: #4322c4; }
+img { max-width: 100%; }
+.icerik { width: 1100px; max-width: 92%; margin: 30px auto 60px auto; }
+.orta { text-align: center; }
+
+/* MENÜ */
+#menu { background-color: white; padding: 14px 4%; border-bottom: 1px solid #ddd6f5; }
+#menu a { color: #1d1836; text-decoration: none; padding: 8px 12px; border-radius: 8px; display: inline-block; }
+#menu a:hover { background-color: #f3f0ff; }
+#menu a.secili { background-color: #5a35e8; color: white; }
+#menu #logo { font-size: 24px; font-weight: bold; color: #5a35e8; margin-right: 30px; }
+#menu #logo img { width: 34px; height: 34px; vertical-align: middle; margin-right: 6px; }
+/* Site adındaki "Net" sarı */
+.net { color: #ffc83d; }
+/* Giriş / Kayıt: iki bağlantı tek kutunun içinde */
+#girisKayit { display: inline-block; border: 1px solid #5a35e8; border-radius: 8px; padding: 7px 12px; }
+#girisKayit a { padding: 0 2px; }
+#girisKayit a:hover { background-color: transparent; color: #5a35e8; }
+#girisKayit.secili { background-color: #5a35e8; color: white; }
+#girisKayit.secili a { color: white; }
+
+/* SAYFA BAŞLIĞI */
+.baslik { background-color: #5a35e8; color: white; padding: 45px 4%; text-align: center; }
+.baslik h1 { color: white; font-size: 40px; margin: 0; }
+.baslik p { margin-bottom: 0; }
+
+/* ANA SAYFA KARŞILAMA */
+#karsilama { background-color: #5a35e8; color: white; padding: 40px 8% 0 8%; position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; }
+#karsilama h1 { color: white; font-size: 46px; margin: 0; }
+#karsilama img { width: 380px; display: block; }
+.karsilama-yazi { width: 55%; padding-bottom: 40px; }
+.karsilama-yazi p { font-size: 19px; }
+.birlikte { white-space: nowrap; } /* bu kelimeler ayrı satırlara bölünmez */
+#marka { position: absolute; left: 40%; bottom: -22px; font-size: 155px; line-height: 1; font-weight: bold; color: #7b5cf5; transform-origin: left bottom; transform: rotate(-45deg); }
+#marka .net { color: #b9a05e; } /* Net: Ders gibi silik, sarı ton */
+#logolar { position: absolute; top: 0; left: 40%; padding: 14px; }
+.karsilama-yazi, #karsilama img { position: relative; z-index: 1; } /* yazı ve resim markanın önünde dursun */
+#logolar img { width: 24px; height: 24px; display: inline-block; margin: 0 22px 22px 0; vertical-align: top; position: static; } /* boyu, başlıktaki küçük harfler kadar */
+.satir { white-space: nowrap; height: 46px; } /* bir sıra logo */
+.gizli { visibility: hidden; } /* yer kaplar ama görünmez */
+/* Hocalar resmi kızın tam arkasına, ortası kızın ortasına gelecek şekilde yerleşir */
+#karsilama #hocalar { position: absolute; bottom: 0; right: calc(8% - 110px); width: 600px; }
+
+/* KARTLAR: flex kutuları yan yana dizer */
+.kartlar { display: flex; flex-wrap: wrap; gap: 20px; }
+.kart { width: 260px; border: 1px solid #ddd6f5; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; }
+.kart img { border-radius: 8px; width: 100%; display: block; }
+.kart h3 { margin: 10px 0; }
+.kart p { margin: 4px 0; font-size: 15px; }
+/* düğmeler kartın en altına iner, böylece hepsi aynı hizada durur */
+.kart p:last-of-type { margin-bottom: 14px; }
+.kart .dugme { margin-top: auto; align-self: flex-start; }
+.kutu { border: 1px solid #ddd6f5; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.filtre { width: 245px; }
+.sayi { background-color: #f3f0ff; border-radius: 12px; padding: 20px; width: 260px; text-align: center; }
+.sayi b { display: block; font-size: 36px; color: #4322c4; }
+
+/* DÜĞMELER */
+.dugme { background-color: #5a35e8; color: white; border: none; border-radius: 8px; padding: 11px 20px; font-size: 16px; text-decoration: none; cursor: pointer; display: inline-block; margin-top: 10px; font-family: inherit; line-height: 1.6; }
+.dugme:hover { background-color: #4322c4; }
+.sari { background-color: #ffc83d; color: #1c0f52; }
+.sari:hover { background-color: #ffd871; }
+/* yan yana duran düğmeler aynı genişlikte olsun */
+.esit { width: 130px; text-align: center; }
+
+/* FORM */
+fieldset { border: 2px solid #5a35e8; border-radius: 12px; padding: 20px; }
+legend { font-size: 20px; font-weight: bold; color: #4322c4; padding: 0 10px; }
+label { display: block; font-weight: bold; margin-top: 10px; }
+input[type=text], input[type=password], select, textarea { width: 100%; padding: 10px; font-size: 16px; font-family: inherit; border: 1px solid #a79ecb; border-radius: 8px; }
+.yarim { width: 540px; }
+.mesaj { color: #b3203a; font-weight: bold; }
+
+/* TABLO */
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ddd6f5; padding: 10px; text-align: left; }
+th { background-color: #f3f0ff; }
+
+/* KATEGORİLER */
+.kategori { width: 353px; background-color: #3d2a6e; color: white; border-radius: 12px; padding: 22px; cursor: pointer; }
+.kategori:hover { background-color: #5a35e8; }
+.kategori h3 { color: #ffc83d; margin-top: 0; }
+.liste { display: none; }
+
+/* EĞİTİM SAYFASI */
+.buyuk-resim { width: 420px; border-radius: 12px; }
+#dersler { display: none; }
+.cubuk { background-color: #e4dcff; height: 14px; border-radius: 8px; margin-bottom: 20px; }
+.cubuk div { background-color: #5a35e8; height: 14px; border-radius: 8px; width: 0; }
+td .cubuk { margin-bottom: 0; }
+
+/* ÖZGEÇMİŞ VE HAKKIMIZDA */
+.cv-resim { width: 200px; border-radius: 12px; float: right; margin: 0 0 20px 20px; }
+.kutu table { clear: both; }
+
+/* HAKKIMIZDA: her başlık bir fieldset kutusu */
+.bolum { margin-bottom: 25px; }
+
+/* ÜYELİK */
+.paket { width: 353px; text-align: center; }
+.paket h2 { margin-top: 0; }
+.fiyat { font-size: 30px; font-weight: bold; color: #4322c4; margin: 0; }
+
+/* SSS */
+.soru { border: 1px solid #ddd6f5; border-radius: 10px; margin-bottom: 10px; }
+.soru h3 { margin: 0; padding: 16px; cursor: pointer; }
+.soru h3:hover { background-color: #f3f0ff; }
+.cevap { display: none; padding: 0 16px; }
+
+/* SERTİFİKA */
+#sertifika { border: 10px double #5a35e8; padding: 40px; text-align: center; }
+#sertifika h1 { font-size: 44px; color: #5a35e8; }
+#sertifika h2 { font-size: 36px; margin: 10px 0; }
+
+/* ALT BİLGİ */
+#altbilgi { background-color: #1c0f52; color: white; text-align: center; padding: 20px 4%; }
+
+/* TELEFON: ekran 900 pikselden darsa kutular alt alta gelir */
+@media (max-width: 900px) {
+	#karsilama { display: block; }
+	#marka, #logolar, #karsilama #hocalar { display: none; }
+	#karsilama h1, .baslik h1, #sertifika h1 { font-size: 30px; }
+	#karsilama img { width: 260px; margin: 0 auto; }
+	.karsilama-yazi, .kart, .filtre, .sayi, .kategori, .paket, .yarim { width: 100%; }
+	.cv-resim { float: none; margin: 0; }
+}
+
+/* YAZDIRMA: kâğıtta yalnızca sertifika görünsün */
+@media print {
+	#menu, #altbilgi, .dugme { display: none; }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>SSS - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html">Ana Sayfa</a>
+		<a href="egitimler.html">Eğitimler</a>
+		<a href="kategoriler.html">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html">Panelim</a>
+		<a href="sss.html" class="secili">SSS</a>
+		<a href="iletisim.html">İletişim</a>
+		<span id="girisKayit"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<div class="baslik">
+		<h1>Sıkça Sorulan Sorular</h1>
+		<p>Cevabı görmek için soruya tıklayın.</p>
+	</div>
+
+	<div class="icerik">
+		<div class="kutu">
+			<label>Konu:</label>
+			<select id="konu">
+				<option value="">Hepsi</option>
+				<option value="Hesap">Hesap</option>
+				<option value="Eğitim">Eğitim</option>
+				<option value="Sertifika">Sertifika</option>
+			</select>
+			<input type="button" class="dugme" value="Göster" onclick="soruAra()">
+		</div>
+
+		<div class="soru">
+			<h3 onclick="ac('cevap1')">DersNet'e nasıl kayıt olunur?</h3>
+			<div class="cevap" id="cevap1">
+				<p>Menüdeki Kayıt Ol sayfasında formu doldurun. Ad soyad, e-posta, bölüm ve en az 6 karakterli bir şifre yeterlidir. Kayıt ücretsizdir.</p>
+				<p><i>Konu: Hesap</i></p>
+			</div>
+		</div>
+		<div class="soru">
+			<h3 onclick="ac('cevap2')">Eğitimlere nasıl katılabilirim?</h3>
+			<div class="cevap" id="cevap2">
+				<p>Eğitimler sayfasından bir eğitim seçip Eğitime Kaydol düğmesine basın. İlerleme kutusu aynı sayfada açılır.</p>
+				<p><i>Konu: Eğitim</i></p>
+			</div>
+		</div>
+		<div class="soru">
+			<h3 onclick="ac('cevap3')">Eğitimler ücretsiz mi?</h3>
+			<div class="cevap" id="cevap3">
+				<p>Evet, bütün eğitimler ücretsizdir. Videoları giriş yapmadan izleyebilirsiniz. İlerlemenizi kaydetmek ve sertifika almak için giriş yapıp eğitime kaydolmanız yeterlidir.</p>
+				<p><i>Konu: Eğitim</i></p>
+			</div>
+		</div>
+		<div class="soru">
+			<h3 onclick="ac('cevap4')">Sertifika nasıl alınır?</h3>
+			<div class="cevap" id="cevap4">
+				<p>Bir eğitimin dersini tamamlayınca panelinizde Sertifika düğmesi görünür. Sertifikayı yazdırabilirsiniz.</p>
+				<p><i>Konu: Sertifika</i></p>
+			</div>
+		</div>
+		<div class="soru">
+			<h3 onclick="ac('cevap5')">Ders videolarına nasıl erişilir?</h3>
+			<div class="cevap" id="cevap5">
+				<p>Her eğitim sayfasındaki Ders Videosu bölümünde YouTube videosunun bağlantısı bulunur. Video giriş yapmadan da izlenebilir.</p>
+				<p><i>Konu: Eğitim</i></p>
+			</div>
+		</div>
+		<div class="soru">
+			<h3 onclick="ac('cevap6')">Eğitimler ne kadar süre erişilebilir?</h3>
+			<div class="cevap" id="cevap6">
+				<p>Süre sınırı yoktur. İstediğiniz zaman kaldığınız yerden devam edebilirsiniz.</p>
+				<p><i>Konu: Eğitim</i></p>
+			</div>
+		</div>
+		<div class="soru">
+			<h3 onclick="ac('cevap7')">Şifremi nasıl yenileyebilirim?</h3>
+			<div class="cevap" id="cevap7">
+				<p>Panelim sayfasındaki Profil Ayarları bölümünden yeni şifre belirleyebilirsiniz.</p>
+				<p><i>Konu: Hesap</i></p>
+			</div>
+		</div>
+		<div class="soru">
+			<h3 onclick="ac('cevap8')">Kayıt olmak zorunlu mu?</h3>
+			<div class="cevap" id="cevap8">
+				<p>Hayır. Videoları kayıt olmadan izleyebilirsiniz. Kayıt yalnızca ilerlemenizi ve sertifikanızı saklamak için gereklidir.</p>
+				<p><i>Konu: Hesap</i></p>
+			</div>
+		</div>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+// Cevap açıksa kapatır, kapalıysa açar
+function ac(id) {
+	var cevap = document.getElementById(id);
+
+	if (cevap.style.display == "block") {
+		cevap.style.display = "none";
+	}
+	else {
+		cevap.style.display = "block";
+	}
+}
+
+// Soruların konuları, sorularla aynı sırada
+var konular = ["Hesap", "Eğitim", "Eğitim", "Sertifika", "Eğitim", "Eğitim", "Hesap", "Hesap"];
+
+// Seçilen konudaki soruları gösterir, diğerlerini gizler
+function soruAra() {
+	var konu = document.getElementById("konu").value;
+	var sorular = document.getElementsByClassName("soru");
+
+	for (var i = 0; i < sorular.length; i++) {
+		if (konu == "" || konu == konular[i]) {
+			sorular[i].style.display = "block";
+		}
+		else {
+			sorular[i].style.display = "none";
+		}
+	}
+}
+</script>
+
+</body>
+</html>

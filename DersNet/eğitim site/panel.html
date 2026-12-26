@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Panelim - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html">Ana Sayfa</a>
+		<a href="egitimler.html">Eğitimler</a>
+		<a href="kategoriler.html">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html" class="secili">Panelim</a>
+		<a href="sss.html">SSS</a>
+		<a href="iletisim.html">İletişim</a>
+		<span id="girisKayit"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<div id="panel">
+	<div class="baslik">
+		<h1>Hoş geldin, <span id="adYaz"></span>!</h1>
+		<p>Öğrenim düzeyin: <span id="duzeyYaz"></span></p>
+	</div>
+
+	<div class="icerik">
+		<!-- PANEL MENÜSÜ -->
+		<p>
+			<a href="#egitimlerim">Eğitimlerim</a> |
+			<a href="#favorilerim">Favorilerim</a> |
+			<a href="#ayarlar">Profil Ayarları</a> |
+			<a href="index.html" onclick="cikisYap()">Çıkış Yap</a>
+		</p>
+
+		<div class="kartlar">
+			<div class="sayi"><b id="kayitliSayi">0</b> kayıtlı eğitim</div>
+			<div class="sayi"><b id="bitenSayi">0</b> tamamlanan</div>
+			<div class="sayi"><b id="devamSayi">0</b> devam eden</div>
+		</div>
+
+		<h2 id="egitimlerim">Eğitimlerim ve Sertifikalarım</h2>
+		<table id="tablo"></table>
+
+		<h2 id="favorilerim">Favorilerim</h2>
+		<ul id="favoriListe"></ul>
+
+		<h2 id="ayarlar">Profil Ayarları</h2>
+		<form>
+		<fieldset>
+			<legend>Bilgilerim</legend>
+			<label>Ad Soyad:</label>
+			<input type="text" id="ad">
+			<label>Bölüm:</label>
+			<input type="text" id="bolum">
+			<label>Yeni şifre (değişmeyecekse boş bırak):</label>
+			<input type="password" id="sifre">
+			<p id="sonuc" class="mesaj"></p>
+			<input type="button" class="dugme" value="Kaydet" onclick="profilKaydet()">
+		</fieldset>
+		</form>
+	</div>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+// Eğitimlerin kısa kodları ve adları aynı sırada iki dizide durur
+var kodlar = ["python", "web", "makine", "ybs", "aglar", "arastirma", "hukuk", "sunum"];
+var adlar = [
+	"Python ile Veri Analizi",
+	"HTML, CSS ve JavaScript ile Web Geliştirme",
+	"Makine Öğrenmesine Giriş",
+	"Yönetim Bilişim Sistemlerine Giriş",
+	"Bilgisayar Ağları ve Ağ Tasarımı",
+	"Bilimsel Araştırma Yöntemleri",
+	"Bilişim Hukuku ve KVKK",
+	"Etkili Sunum Teknikleri"
+];
+
+// Giriş yapılmadıysa panelin yerine uyarı yaz, yapıldıysa paneli doldur
+if (localStorage.getItem("giris") != "evet") {
+	document.getElementById("panel").innerHTML = "<div class='icerik'><h2>Bu sayfayı görmek için <a href='giris.html'>giriş yapın</a>.</h2></div>";
+}
+else {
+	paneliDoldur();
+}
+
+function paneliDoldur() {
+	// Ad ve öğrenim düzeyi bilgisini yaz
+	document.getElementById("adYaz").innerHTML = localStorage.getItem("ad");
+	document.getElementById("ad").value = localStorage.getItem("ad");
+	if (localStorage.getItem("bolum") != null) {
+		document.getElementById("bolum").value = localStorage.getItem("bolum");
+	}
+
+	var duzeyAdi;
+	switch (localStorage.getItem("duzey")) {
+		case "1": duzeyAdi = "Önlisans"; break;
+		case "3": duzeyAdi = "Yüksek Lisans"; break;
+		case "4": duzeyAdi = "Doktora"; break;
+		default: duzeyAdi = "Lisans";
+	}
+	document.getElementById("duzeyYaz").innerHTML = duzeyAdi;
+
+	// Eğitim tablosunu ve favori listesini döngüyle oluştur
+	var satirlar = "<tr><th>Eğitim</th><th>İlerleme</th><th>İşlem</th></tr>";
+	var favoriler = "";
+	var kayitli = 0;
+	var biten = 0;
+
+	for (var i = 0; i < kodlar.length; i++) {
+		var yuzde = localStorage.getItem(kodlar[i]);
+
+		if (yuzde != null) {
+			kayitli++;
+			satirlar += "<tr><td>" + adlar[i] + "</td>";
+			satirlar += "<td>%" + yuzde + "<div class='cubuk'><div style='width:" + yuzde + "%'></div></div></td>";
+
+			if (yuzde == 100) {
+				biten++;
+				satirlar += "<td><a class='dugme sari' href='sertifika.html' onclick='sertifikaAc(" + i + ")'>Sertifika</a></td></tr>";
+			}
+			else {
+				satirlar += "<td><a class='dugme' href='egitim-" + kodlar[i] + ".html'>Devam Et</a></td></tr>";
+			}
+		}
+
+		if (localStorage.getItem(kodlar[i] + "favori") == "evet") {
+			favoriler += "<li><a href='egitim-" + kodlar[i] + ".html'>" + adlar[i] + "</a></li>";
+		}
+	}
+
+	if (kayitli == 0) {
+		satirlar += "<tr><td colspan='3'>Henüz bir eğitime kaydolmadın.</td></tr>";
+	}
+	if (favoriler == "") {
+		favoriler = "<li>Favori eğitimin yok.</li>";
+	}
+
+	document.getElementById("tablo").innerHTML = satirlar;
+	document.getElementById("favoriListe").innerHTML = favoriler;
+	document.getElementById("kayitliSayi").innerHTML = kayitli;
+	document.getElementById("bitenSayi").innerHTML = biten;
+	document.getElementById("devamSayi").innerHTML = kayitli - biten;
+}
+
+// Hangi sertifikanın açılacağını saklar. Bağlantı sonra sertifika sayfasını açar.
+function sertifikaAc(no) {
+	localStorage.setItem("sertifika", adlar[no]);
+}
+
+function profilKaydet() {
+	var ad = document.getElementById("ad").value;
+	var sifre = document.getElementById("sifre").value;
+	var sonuc = document.getElementById("sonuc");
+
+	if (ad == "") {
+		sonuc.innerHTML = "Ad soyad boş olamaz.";
+	}
+	else if (sifre != "" && sifre.length < 6) {
+		sonuc.innerHTML = "Şifre en az 6 karakter olmalı.";
+	}
+	else {
+		localStorage.setItem("ad", ad);
+		localStorage.setItem("bolum", document.getElementById("bolum").value);
+		if (sifre != "") {
+			localStorage.setItem("sifre", sifre);
+		}
+		document.getElementById("adYaz").innerHTML = ad;
+		sonuc.innerHTML = "Bilgilerin kaydedildi.";
+	}
+}
+
+// Çıkış bağlantısı zaten ana sayfaya gider, burada yalnızca giriş bilgisi değişir
+function cikisYap() {
+	localStorage.setItem("giris", "hayir");
+}
+</script>
+
+</body>
+</html>

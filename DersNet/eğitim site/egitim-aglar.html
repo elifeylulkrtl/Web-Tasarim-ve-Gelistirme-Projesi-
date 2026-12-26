@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Bilgisayar Ağları ve Ağ Tasarımı - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html">Ana Sayfa</a>
+		<a href="egitimler.html" class="secili">Eğitimler</a>
+		<a href="kategoriler.html">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html">Panelim</a>
+		<a href="sss.html">SSS</a>
+		<a href="iletisim.html">İletişim</a>
+		<span id="girisKayit"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<div class="baslik">
+		<h1>Bilgisayar Ağları ve Ağ Tasarımı</h1>
+		<p>OSI modelinden alt ağ hesaplarına, küçük bir kurumun ağını tasarlayacak bilgiyi edinin.</p>
+	</div>
+
+
+	<div class="icerik">
+		<img src="img/aglar.png" alt="Bilgisayar Ağları ve Ağ Tasarımı" class="buyuk-resim">
+
+		<h2>Eğitim Bilgileri</h2>
+		<table>
+			<tr><th>Eğitmen</th><td><a href="ozgecmis.html#esma">Doç. Dr. Esma Ergüner</a> (örnek eşleştirme)</td></tr>
+			<tr><th>Kategori</th><td>Mühendislik</td></tr>
+			<tr><th>Seviye</th><td>Orta</td></tr>
+			<tr><th>Süre</th><td>1 video ders, 33 dakika</td></tr>
+			<tr><th>Ücret</th><td>Ücretsiz</td></tr>
+			<tr><th>Ön koşul</th><td>Temel bilgisayar bilgisi, İkili sayı sistemine aşinalık</td></tr>
+		</table>
+
+		<p>
+			<button type="button" class="dugme" id="kayitDugme" onclick="kaydol()">Eğitime Kaydol</button>
+			<button type="button" class="dugme sari" onclick="favoriEkle()">Favorilere Ekle</button>
+		</p>
+		<p id="uyari" class="mesaj"></p>
+
+		<h2>Neler Öğreneceksiniz?</h2>
+		<ul>
+			<li>OSI katmanlarını açıklamak</li>
+			<li>IP adresi ve alt ağ hesaplamak</li>
+			<li>Switch ve yönlendirici görevlerini ayırmak</li>
+			<li>Temel güvenlik önlemlerini planlamak</li>
+		</ul>
+
+		<h2>Ders Videosu</h2>
+		<div class="kutu">
+			<h3>Bilgisayar Ağlarına Giriş ve Ağ Temelleri</h3>
+			<p>Video: Buse Yaren Tekin (YouTube) - 33 dakika</p>
+			<p><a href="https://www.youtube.com/watch?v=5WzPU9XZBC8" target="_blank" class="dugme">▶ Videoyu İzle</a></p>
+
+			<!-- İLERLEME: kaydolunca görünür -->
+			<div id="dersler">
+				<p>İlerleme: <b id="yuzdeYazi">%0</b></p>
+				<div class="cubuk"><div id="dolu"></div></div>
+				<label><input type="checkbox" class="ders" onclick="ilerlemeKaydet()"> Bu dersi tamamladım</label>
+			</div>
+		</div>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+// Bu sayfanın kısa adı
+var kod = "aglar";
+</script>
+<script src="js/egitim.js"></script>
+
+</body>
+</html>

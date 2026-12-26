@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Giriş - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html">Ana Sayfa</a>
+		<a href="egitimler.html">Eğitimler</a>
+		<a href="kategoriler.html">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html">Panelim</a>
+		<a href="sss.html">SSS</a>
+		<a href="iletisim.html">İletişim</a>
+		<span id="girisKayit" class="secili"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<div class="baslik">
+		<h1>Giriş Yap</h1>
+		<p>Eğitimlerine devam etmek için giriş yap.</p>
+	</div>
+
+	<div class="icerik">
+		<div class="kartlar">
+			<form class="yarim">
+			<fieldset>
+				<legend>Giriş Yap</legend>
+				<label>E-posta:</label>
+				<input type="text" id="girisEposta">
+				<label>Şifre:</label>
+				<input type="password" id="girisSifre">
+				<p id="girisSonuc" class="mesaj"></p>
+				<input type="button" class="dugme" value="Giriş Yap" onclick="girisYap()">
+			</fieldset>
+			</form>
+
+			<div class="kutu yarim">
+				<h2>Hesabın yok mu?</h2>
+				<p>Kayıt olmak ücretsizdir ve bir dakika sürer.</p>
+				<a href="kayit.html" class="dugme">Kayıt Ol</a>
+			</div>
+		</div>
+
+		<div class="kutu" style="margin-top: 20px">
+			<p>Bilgiler yalnızca bu tarayıcıda saklanır. Başka yerde kullandığın şifreyi yazma.</p>
+			<button type="button" class="dugme sari" onclick="ornekHesap()">Örnek Hesapla Dene</button>
+			<p id="ornekSonuc" class="mesaj"></p>
+		</div>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+function girisYap() {
+	var eposta = document.getElementById("girisEposta").value;
+	var sifre = document.getElementById("girisSifre").value;
+
+	// Boş şifreyle girilmesin diye önce yazılmış mı bakılır
+	if (eposta != "" && eposta == localStorage.getItem("eposta") && sifre == localStorage.getItem("sifre")) {
+		localStorage.setItem("giris", "evet");
+		document.getElementById("girisSonuc").innerHTML = "Giriş başarılı. <a href='panel.html'>Panelinize gidin</a>";
+	}
+	else {
+		document.getElementById("girisSonuc").innerHTML = "E-posta veya şifre hatalı.";
+	}
+}
+
+// Sunumda dolu bir panel göstermek için hazır bilgiler yazar
+function ornekHesap() {
+	localStorage.setItem("ad", "Örnek Öğrenci");
+	localStorage.setItem("eposta", "ornek@dersnet.edu.tr");
+	localStorage.setItem("sifre", "ornek123");
+	localStorage.setItem("bolum", "Yönetim Bilişim Sistemleri");
+	localStorage.setItem("duzey", "2");
+	localStorage.setItem("giris", "evet");
+
+	// ybs eğitiminin dersi tamam
+	localStorage.setItem("ybs", 100);
+	localStorage.setItem("ybs0", "tamam");
+
+	// python eğitimine kayıtlı, ders henüz bitmedi
+	localStorage.setItem("python", 0);
+	localStorage.setItem("python0", "yok");
+
+	localStorage.setItem("webfavori", "evet");
+	document.getElementById("ornekSonuc").innerHTML = "Örnek hesap hazır. <a href='panel.html'>Panele gidin</a>";
+}
+</script>
+
+</body>
+</html>

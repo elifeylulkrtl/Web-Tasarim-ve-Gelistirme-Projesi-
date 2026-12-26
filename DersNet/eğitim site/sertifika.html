@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sertifika - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html">Ana Sayfa</a>
+		<a href="egitimler.html">Eğitimler</a>
+		<a href="kategoriler.html">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html" class="secili">Panelim</a>
+		<a href="sss.html">SSS</a>
+		<a href="iletisim.html">İletişim</a>
+		<span id="girisKayit"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<div class="icerik">
+		<div id="sertifika">
+			<h3>Ders<span class="net">Net</span></h3>
+			<h1>Başarı Sertifikası</h1>
+			<p>Sayın</p>
+			<h2 id="isim">Ad Soyad (örnek)</h2>
+			<p><b id="egitim">Eğitim Adı</b></p>
+			<p>eğitimini başarıyla tamamlamıştır.</p>
+		</div>
+		<p class="orta">
+			<button type="button" class="dugme esit" onclick="window.print()">Yazdır</button>
+			<a href="panel.html" class="dugme sari esit">Panele Dön</a>
+		</p>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+// Panelde seçilen sertifikanın bilgilerini yazar. Seçilmediyse örnek görünür.
+if (localStorage.getItem("giris") == "evet" && localStorage.getItem("sertifika") != null) {
+	document.getElementById("isim").innerHTML = localStorage.getItem("ad");
+	document.getElementById("egitim").innerHTML = localStorage.getItem("sertifika");
+}
+</script>
+
+</body>
+</html>

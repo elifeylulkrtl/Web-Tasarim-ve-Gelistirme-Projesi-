@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Eğitimler - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html">Ana Sayfa</a>
+		<a href="egitimler.html" class="secili">Eğitimler</a>
+		<a href="kategoriler.html">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html">Panelim</a>
+		<a href="sss.html">SSS</a>
+		<a href="iletisim.html">İletişim</a>
+		<span id="girisKayit"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<div class="baslik">
+		<h1>Eğitim Kataloğu</h1>
+		<p>Arayın, filtreleyin ve size uygun eğitimi seçin.</p>
+	</div>
+
+	<div class="icerik">
+		<!-- FİLTRELER -->
+		<div class="kutu kartlar">
+			<div class="filtre">
+			<label>Kategori:</label>
+			<select id="kategori">
+				<option value="">Hepsi</option>
+				<option value="Yazılım ve Bilgisayar Bilimleri">Yazılım ve Bilgisayar Bilimleri</option>
+				<option value="Yapay Zekâ ve Veri Bilimi">Yapay Zekâ ve Veri Bilimi</option>
+				<option value="İşletme ve Yönetim">İşletme ve Yönetim</option>
+				<option value="Mühendislik">Mühendislik</option>
+				<option value="Sosyal Bilimler">Sosyal Bilimler</option>
+				<option value="Dil ve İletişim">Dil ve İletişim</option>
+			</select>
+			</div>
+
+			<div class="filtre">
+			<label>Seviye:</label>
+			<select id="seviye">
+				<option value="">Hepsi</option>
+				<option value="Başlangıç">Başlangıç</option>
+				<option value="Orta">Orta</option>
+				<option value="İleri">İleri</option>
+			</select>
+			</div>
+
+			<div class="filtre">
+			<label>&nbsp;</label>
+			<input type="button" class="dugme" value="Filtrele" onclick="filtrele()" style="margin-top: 0">
+			</div>
+		</div>
+
+		<p id="sonuc">8 eğitim gösteriliyor.</p>
+
+		<!-- EĞİTİM KARTLARI -->
+		<div class="kartlar">
+		<div class="kart">
+			<img src="img/python.png" alt="Python ile Veri Analizi">
+			<h3>Python ile Veri Analizi</h3>
+			<p>Yapay Zekâ ve Veri Bilimi</p>
+			<p>Araş. Gör. İlker Kocaoğlu</p>
+			<p>Seviye: Orta - 1 video ders</p>
+			<a href="egitim-python.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/web.png" alt="HTML, CSS ve JavaScript ile Web Geliştirme">
+			<h3>HTML, CSS ve JavaScript ile Web Geliştirme</h3>
+			<p>Yazılım ve Bilgisayar Bilimleri</p>
+			<p>Dr. Öğr. Üyesi Halil Ersoy</p>
+			<p>Seviye: Başlangıç - 1 video ders</p>
+			<a href="egitim-web.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/makine.png" alt="Makine Öğrenmesine Giriş">
+			<h3>Makine Öğrenmesine Giriş</h3>
+			<p>Yapay Zekâ ve Veri Bilimi</p>
+			<p>Prof. Dr. Murat Paşa Uysal</p>
+			<p>Seviye: İleri - 1 video ders</p>
+			<a href="egitim-makine.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/ybs.png" alt="Yönetim Bilişim Sistemlerine Giriş">
+			<h3>Yönetim Bilişim Sistemlerine Giriş</h3>
+			<p>İşletme ve Yönetim</p>
+			<p>Doç. Dr. Esma Ergüner</p>
+			<p>Seviye: Başlangıç - 1 video ders</p>
+			<a href="egitim-ybs.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/aglar.png" alt="Bilgisayar Ağları ve Ağ Tasarımı">
+			<h3>Bilgisayar Ağları ve Ağ Tasarımı</h3>
+			<p>Mühendislik</p>
+			<p>Doç. Dr. Esma Ergüner</p>
+			<p>Seviye: Orta - 1 video ders</p>
+			<a href="egitim-aglar.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/arastirma.png" alt="Bilimsel Araştırma Yöntemleri">
+			<h3>Bilimsel Araştırma Yöntemleri</h3>
+			<p>Sosyal Bilimler</p>
+			<p>Araş. Gör. Betül Karakuş</p>
+			<p>Seviye: Başlangıç - 1 video ders</p>
+			<a href="egitim-arastirma.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/hukuk.png" alt="Bilişim Hukuku ve KVKK">
+			<h3>Bilişim Hukuku ve KVKK</h3>
+			<p>Sosyal Bilimler</p>
+			<p>Dr. Öğr. Üyesi Gizem Öğütçü Ulaş</p>
+			<p>Seviye: İleri - 1 video ders</p>
+			<a href="egitim-hukuk.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/sunum.png" alt="Etkili Sunum Teknikleri">
+			<h3>Etkili Sunum Teknikleri</h3>
+			<p>Dil ve İletişim</p>
+			<p>Öğr. Gör. Gülten Şenkul</p>
+			<p>Seviye: Başlangıç - 1 video ders</p>
+			<a href="egitim-sunum.html" class="dugme sari">İncele</a>
+		</div>
+		</div>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+// Her kartın bilgisi, kartlarla aynı sırada iki dizide durur
+var kategoriler = ["Yapay Zekâ ve Veri Bilimi", "Yazılım ve Bilgisayar Bilimleri", "Yapay Zekâ ve Veri Bilimi", "İşletme ve Yönetim", "Mühendislik", "Sosyal Bilimler", "Sosyal Bilimler", "Dil ve İletişim"];
+var seviyeler = ["Orta", "Başlangıç", "İleri", "Başlangıç", "Orta", "Başlangıç", "İleri", "Başlangıç"];
+
+// Seçime uymayan kartları gizler. "" seçilmişse (Hepsi) her kart uyar.
+function filtrele() {
+	var kategori = document.getElementById("kategori").value;
+	var seviye = document.getElementById("seviye").value;
+
+	var kartlar = document.getElementsByClassName("kart");
+	var sayac = 0;
+
+	for (var i = 0; i < kartlar.length; i++) {
+		if ((kategori == "" || kategori == kategoriler[i]) && (seviye == "" || seviye == seviyeler[i])) {
+			kartlar[i].style.display = "flex";
+			sayac++;
+		}
+		else {
+			kartlar[i].style.display = "none";
+		}
+	}
+
+	document.getElementById("sonuc").innerHTML = sayac + " eğitim gösteriliyor.";
+}
+</script>
+
+</body>
+</html>

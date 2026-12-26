@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>İletişim - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html">Ana Sayfa</a>
+		<a href="egitimler.html">Eğitimler</a>
+		<a href="kategoriler.html">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html">Panelim</a>
+		<a href="sss.html">SSS</a>
+		<a href="iletisim.html" class="secili">İletişim</a>
+		<span id="girisKayit"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<div class="baslik">
+		<h1>İletişim</h1>
+		<p>Sorunu yaz, yardımcı olalım.</p>
+	</div>
+
+	<div class="icerik">
+		<form>
+		<fieldset>
+			<legend>İletişim Formu</legend>
+
+			<label>Ad Soyad:</label>
+			<input type="text" id="ad">
+
+			<label>E-posta:</label>
+			<input type="text" id="eposta">
+
+			<label>Konu:</label>
+			<select id="konu">
+				<option value="">Seçiniz</option>
+				<option value="Eğitimler">Eğitimler</option>
+				<option value="Hesap ve Kayıt">Hesap ve Kayıt</option>
+				<option value="Sertifika">Sertifika</option>
+				<option value="Diğer">Diğer</option>
+			</select>
+
+			<label>Mesaj:</label>
+			<textarea id="mesaj" rows="5"></textarea>
+
+			<p id="sonuc" class="mesaj"></p>
+			<input type="button" class="dugme" value="Gönder" onclick="gonder()">
+			<input type="reset" class="dugme sari" value="Temizle">
+		</fieldset>
+		</form>
+
+		<h2>İletişim Bilgileri (örnek)</h2>
+		<table>
+			<tr><th>E-posta</th><td>destek@dersnet.edu.tr</td></tr>
+			<tr><th>Telefon</th><td>0 (312) 000 00 00</td></tr>
+			<tr><th>Adres</th><td>Bağlıca Mahallesi, Gülten Şenkul Caddesi No: 1, Etimesgut / Ankara</td></tr>
+			<tr><th>Sosyal medya</th><td><a href="https://www.instagram.com">Instagram</a> - <a href="https://www.linkedin.com">LinkedIn</a> - <a href="https://www.youtube.com">YouTube</a></td></tr>
+		</table>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+// Boş alan var mı diye kontrol eder
+function gonder() {
+	var ad = document.getElementById("ad").value;
+	var eposta = document.getElementById("eposta").value;
+	var konu = document.getElementById("konu").value;
+	var mesaj = document.getElementById("mesaj").value;
+	var sonuc = document.getElementById("sonuc");
+
+	if (ad == "") {
+		sonuc.innerHTML = "Adınızı yazın.";
+	}
+	else if (eposta == "") {
+		sonuc.innerHTML = "E-posta adresinizi yazın.";
+	}
+	else if (konu == "") {
+		sonuc.innerHTML = "Bir konu seçin.";
+	}
+	else if (mesaj == "") {
+		sonuc.innerHTML = "Mesajınızı yazın.";
+	}
+	else {
+		localStorage.setItem("mesaj", mesaj);
+		sonuc.innerHTML = "Mesajınız kaydedildi. Teşekkür ederiz!";
+	}
+}
+</script>
+
+</body>
+</html>

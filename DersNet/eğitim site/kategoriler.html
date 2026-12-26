@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Kategoriler - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html">Ana Sayfa</a>
+		<a href="egitimler.html">Eğitimler</a>
+		<a href="kategoriler.html" class="secili">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html">Panelim</a>
+		<a href="sss.html">SSS</a>
+		<a href="iletisim.html">İletişim</a>
+		<span id="girisKayit"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<div class="baslik">
+		<h1>Akademik Kategoriler</h1>
+		<p>Bir kategoriye tıklayın, eğitimleri aşağıda açılsın.</p>
+	</div>
+
+	<div class="icerik">
+		<div class="kartlar">
+			<div class="kategori" onclick="goster('yazilim')">
+				<h3>Yazılım ve Bilgisayar Bilimleri</h3>
+				<p>Web geliştirme, veritabanı ve nesne yönelimli programlama ile yazılım üretmeyi öğrenin.</p>
+				<p><b>1 eğitim</b></p>
+			</div>
+			<div class="kategori" onclick="goster('yapay-zeka')">
+				<h3>Yapay Zekâ ve Veri Bilimi</h3>
+				<p>Veriyi temizleyin, görselleştirin ve tahmin yapan modeller kurun.</p>
+				<p><b>2 eğitim</b></p>
+			</div>
+			<div class="kategori" onclick="goster('isletme')">
+				<h3>İşletme ve Yönetim</h3>
+				<p>Bilişim sistemleri, pazarlama ve ekonomi bilgisini iş kararlarına dönüştürün.</p>
+				<p><b>1 eğitim</b></p>
+			</div>
+			<div class="kategori" onclick="goster('muhendislik')">
+				<h3>Mühendislik</h3>
+				<p>Ağ tasarımı ve istatistik gibi mühendisliğin temel araçlarında ustalaşın.</p>
+				<p><b>1 eğitim</b></p>
+			</div>
+			<div class="kategori" onclick="goster('sosyal')">
+				<h3>Sosyal Bilimler</h3>
+				<p>Bilimsel araştırma süreçlerini ve dijital dünyanın hukukunu inceleyin.</p>
+				<p><b>2 eğitim</b></p>
+			</div>
+			<div class="kategori" onclick="goster('dil')">
+				<h3>Dil ve İletişim</h3>
+				<p>Akademik İngilizcenizi ve topluluk önünde konuşma becerinizi geliştirin.</p>
+				<p><b>1 eğitim</b></p>
+			</div>
+		</div>
+
+		<!-- Her kategorinin eğitim listesi. Başta gizlidir. -->
+		<div class="liste" id="yazilim">
+			<h2>Yazılım ve Bilgisayar Bilimleri</h2>
+			<div class="kartlar">
+		<div class="kart">
+			<img src="img/web.png" alt="HTML, CSS ve JavaScript ile Web Geliştirme">
+			<h3>HTML, CSS ve JavaScript ile Web Geliştirme</h3>
+			<p>Yazılım ve Bilgisayar Bilimleri</p>
+			<p>Dr. Öğr. Üyesi Halil Ersoy</p>
+			<p>Seviye: Başlangıç - 1 video ders</p>
+			<a href="egitim-web.html" class="dugme sari">İncele</a>
+		</div>
+			</div>
+		</div>
+		<div class="liste" id="yapay-zeka">
+			<h2>Yapay Zekâ ve Veri Bilimi</h2>
+			<div class="kartlar">
+		<div class="kart">
+			<img src="img/python.png" alt="Python ile Veri Analizi">
+			<h3>Python ile Veri Analizi</h3>
+			<p>Yapay Zekâ ve Veri Bilimi</p>
+			<p>Araş. Gör. İlker Kocaoğlu</p>
+			<p>Seviye: Orta - 1 video ders</p>
+			<a href="egitim-python.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/makine.png" alt="Makine Öğrenmesine Giriş">
+			<h3>Makine Öğrenmesine Giriş</h3>
+			<p>Yapay Zekâ ve Veri Bilimi</p>
+			<p>Prof. Dr. Murat Paşa Uysal</p>
+			<p>Seviye: İleri - 1 video ders</p>
+			<a href="egitim-makine.html" class="dugme sari">İncele</a>
+		</div>
+			</div>
+		</div>
+		<div class="liste" id="isletme">
+			<h2>İşletme ve Yönetim</h2>
+			<div class="kartlar">
+		<div class="kart">
+			<img src="img/ybs.png" alt="Yönetim Bilişim Sistemlerine Giriş">
+			<h3>Yönetim Bilişim Sistemlerine Giriş</h3>
+			<p>İşletme ve Yönetim</p>
+			<p>Doç. Dr. Esma Ergüner</p>
+			<p>Seviye: Başlangıç - 1 video ders</p>
+			<a href="egitim-ybs.html" class="dugme sari">İncele</a>
+		</div>
+			</div>
+		</div>
+		<div class="liste" id="muhendislik">
+			<h2>Mühendislik</h2>
+			<div class="kartlar">
+		<div class="kart">
+			<img src="img/aglar.png" alt="Bilgisayar Ağları ve Ağ Tasarımı">
+			<h3>Bilgisayar Ağları ve Ağ Tasarımı</h3>
+			<p>Mühendislik</p>
+			<p>Doç. Dr. Esma Ergüner</p>
+			<p>Seviye: Orta - 1 video ders</p>
+			<a href="egitim-aglar.html" class="dugme sari">İncele</a>
+		</div>
+			</div>
+		</div>
+		<div class="liste" id="sosyal">
+			<h2>Sosyal Bilimler</h2>
+			<div class="kartlar">
+		<div class="kart">
+			<img src="img/arastirma.png" alt="Bilimsel Araştırma Yöntemleri">
+			<h3>Bilimsel Araştırma Yöntemleri</h3>
+			<p>Sosyal Bilimler</p>
+			<p>Araş. Gör. Betül Karakuş</p>
+			<p>Seviye: Başlangıç - 1 video ders</p>
+			<a href="egitim-arastirma.html" class="dugme sari">İncele</a>
+		</div>
+		<div class="kart">
+			<img src="img/hukuk.png" alt="Bilişim Hukuku ve KVKK">
+			<h3>Bilişim Hukuku ve KVKK</h3>
+			<p>Sosyal Bilimler</p>
+			<p>Dr. Öğr. Üyesi Gizem Öğütçü Ulaş</p>
+			<p>Seviye: İleri - 1 video ders</p>
+			<a href="egitim-hukuk.html" class="dugme sari">İncele</a>
+		</div>
+			</div>
+		</div>
+		<div class="liste" id="dil">
+			<h2>Dil ve İletişim</h2>
+			<div class="kartlar">
+		<div class="kart">
+			<img src="img/sunum.png" alt="Etkili Sunum Teknikleri">
+			<h3>Etkili Sunum Teknikleri</h3>
+			<p>Dil ve İletişim</p>
+			<p>Öğr. Gör. Gülten Şenkul</p>
+			<p>Seviye: Başlangıç - 1 video ders</p>
+			<a href="egitim-sunum.html" class="dugme sari">İncele</a>
+		</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+// Önce bütün listeleri gizler, sonra tıklanan kategoriyi gösterir
+function goster(id) {
+	var listeler = document.getElementsByClassName("liste");
+
+	for (var i = 0; i < listeler.length; i++) {
+		listeler[i].style.display = "none";
+	}
+
+	document.getElementById(id).style.display = "block";
+}
+</script>
+
+</body>
+</html>

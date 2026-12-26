@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Python ile Veri Analizi - DersNet</title>
+	<link rel="stylesheet" type="text/css" href="css/stil.css">
+	<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+<body>
+
+	<!-- MENÜ -->
+	<div id="menu">
+		<a href="index.html" id="logo"><img src="img/logo.svg" alt="DersNet logosu"> Ders<span class="net">Net</span></a>
+		<a href="index.html">Ana Sayfa</a>
+		<a href="egitimler.html" class="secili">Eğitimler</a>
+		<a href="kategoriler.html">Kategoriler</a>
+		<a href="egitmenler.html">Eğitmenler</a>
+		<a href="hakkimizda.html">Hakkımızda</a>
+		<a href="panel.html">Panelim</a>
+		<a href="sss.html">SSS</a>
+		<a href="iletisim.html">İletişim</a>
+		<span id="girisKayit"><a href="giris.html">Giriş</a>/<a href="kayit.html">Kayıt</a></span>
+	</div>
+
+<div class="baslik">
+		<h1>Python ile Veri Analizi</h1>
+		<p>Ham veriyi okuyup temizlemekten anlamlı grafiklere uzanan süreci pandas ve Matplotlib ile adım adım uygulayın.</p>
+	</div>
+
+
+	<div class="icerik">
+		<img src="img/python.png" alt="Python ile Veri Analizi" class="buyuk-resim">
+
+		<h2>Eğitim Bilgileri</h2>
+		<table>
+			<tr><th>Eğitmen</th><td><a href="ozgecmis.html#ilker">Araş. Gör. İlker Kocaoğlu</a> (örnek eşleştirme)</td></tr>
+			<tr><th>Kategori</th><td>Yapay Zekâ ve Veri Bilimi</td></tr>
+			<tr><th>Seviye</th><td>Orta</td></tr>
+			<tr><th>Süre</th><td>1 video ders, 26 dakika</td></tr>
+			<tr><th>Ücret</th><td>Ücretsiz</td></tr>
+			<tr><th>Ön koşul</th><td>Temel Python bilgisi (değişken, döngü, fonksiyon), Temel istatistik kavramlarına aşinalık</td></tr>
+		</table>
+
+		<p>
+			<button type="button" class="dugme" id="kayitDugme" onclick="kaydol()">Eğitime Kaydol</button>
+			<button type="button" class="dugme sari" onclick="favoriEkle()">Favorilere Ekle</button>
+		</p>
+		<p id="uyari" class="mesaj"></p>
+
+		<h2>Neler Öğreneceksiniz?</h2>
+		<ul>
+			<li>CSV ve Excel dosyalarını pandas ile okumak</li>
+			<li>Eksik ve hatalı verileri temizlemek</li>
+			<li>Verileri gruplayıp özet tablolar çıkarmak</li>
+			<li>Bulguları doğru grafikle sunmak</li>
+		</ul>
+
+		<h2>Ders Videosu</h2>
+		<div class="kutu">
+			<h3>Pandas Kütüphanesi ve Pandas Serileri</h3>
+			<p>Video: Fehmi Uyar (YouTube) - 26 dakika</p>
+			<p><a href="https://www.youtube.com/watch?v=e3CCdtaBFnI" target="_blank" class="dugme">▶ Videoyu İzle</a></p>
+
+			<!-- İLERLEME: kaydolunca görünür -->
+			<div id="dersler">
+				<p>İlerleme: <b id="yuzdeYazi">%0</b></p>
+				<div class="cubuk"><div id="dolu"></div></div>
+				<label><input type="checkbox" class="ders" onclick="ilerlemeKaydet()"> Bu dersi tamamladım</label>
+			</div>
+		</div>
+	</div>
+
+	<!-- ALT BİLGİ -->
+	<div id="altbilgi">
+		<p><b>Ders<span class="net">Net</span></b> - Çevrim İçi Akademik Eğitim Platformu</p>
+		<p>Ders projesi olarak hazırlanmıştır. Eğitimler örnektir. Akademisyenlerin siteyle bağlantısı yoktur.</p>
+	</div>
+
+<script>
+// Bu sayfanın kısa adı
+var kod = "python";
+</script>
+<script src="js/egitim.js"></script>
+
+</body>
+</html>
